@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+backend/uploads/projects/*
+backend/uploads/blueprints/*
+!backend/uploads/projects/seed-*.svg
+!backend/uploads/blueprints/.gitkeep

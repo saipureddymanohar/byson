@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
+import ProjectSkeletonGrid from '../components/ProjectSkeletonGrid';
 import DimensionLine from '../components/DimensionLine';
 import { CATEGORIES } from '../data/site';
 import { getProjects } from '../services/projectService';
@@ -62,14 +63,16 @@ export default function Portfolio() {
         </div>
 
         <div className="mt-8" aria-live="polite">
-          {loading && <p className="text-steel" role="status">Loading projects...</p>}
+          {loading && <ProjectSkeletonGrid count={6} />}
           {error && <p className="text-red-700" role="alert">{error}</p>}
           {!loading && !error && projects.length === 0 && (
             <p className="text-steel">No projects in this category yet. Check back soon, or ask us about similar work on the quote page.</p>
           )}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => <ProjectCard key={p.id} project={p} onOpen={setActive} />)}
-          </div>
+          {!loading && (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projects.map((p) => <ProjectCard key={p.id} project={p} onOpen={setActive} />)}
+            </div>
+          )}
         </div>
       </section>
 

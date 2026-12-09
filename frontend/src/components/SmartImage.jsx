@@ -13,5 +13,5 @@ export default function SmartImage({ src, alt, className = '' }) {
       </div>
     );
   }
-  return <img src={assetUrl(src)} alt={alt} loading="lazy" onError={() => setFailed(true)} className={className} />;
+  return <img src={assetUrl(src)} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className={className} />;
 }

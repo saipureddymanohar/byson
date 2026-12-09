@@ -32,7 +32,7 @@ function ProjectsTab({ onAuthError }) {
     setMsg({ type: 'error', text: err.message });
   }, [onAuthError]);
 
-  const load = useCallback(() => getProjects().then(setProjects).catch(handleError), [handleError]);
+  const load = useCallback(() => getProjects({ fresh: true }).then(setProjects).catch(handleError), [handleError]);
   useEffect(() => { load(); }, [load]);
 
   const update = (e) => {

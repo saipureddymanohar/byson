@@ -17,6 +17,15 @@ const PROJECT_SELECT = `
        ORDER BY i.is_cover DESC, i.id ASC) FROM project_images i WHERE i.project_id = p.id), '[]'::json) AS images
   FROM projects p`;
 
+function setPublicCache(req, res) {
+  res.set('Vary', 'Authorization');
+  if (req.headers.authorization) {
+    res.set('Cache-Control', 'no-store');
+  } else {
+    res.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=60');
+  }
+}
+
 // GET /api/projects?category=&featured=true
 router.get('/', async (req, res, next) => {
   try {
@@ -37,6 +46,7 @@ router.get('/', async (req, res, next) => {
       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
       ORDER BY p.is_featured DESC, p.completion_date DESC NULLS LAST, p.id DESC`;
     const { rows } = await pool.query(sql, params);
+    setPublicCache(req, res);
     res.json(rows);
   } catch (err) {
     next(err);
@@ -48,6 +58,7 @@ router.get('/:id(\\d+)', async (req, res, next) => {
   try {
     const { rows } = await pool.query(`${PROJECT_SELECT} WHERE p.id = $1`, [req.params.id]);
     if (!rows[0]) return res.status(404).json({ message: 'Project not found.' });
+    setPublicCache(req, res);
     res.json(rows[0]);
   } catch (err) {
     next(err);

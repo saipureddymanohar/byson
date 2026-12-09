@@ -5,6 +5,7 @@ import DimensionLine from '../components/DimensionLine';
 import Counter from '../components/Counter';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
+import ProjectSkeletonGrid from '../components/ProjectSkeletonGrid';
 import { METRICS, SITE, TESTIMONIALS } from '../data/site';
 import { getProjects } from '../services/projectService';
 
@@ -103,14 +104,16 @@ export default function Home() {
           <Link to="/portfolio" className="font-semibold text-amber-dark hover:underline">View all projects</Link>
         </div>
 
-        {loading && <p className="mt-8 text-steel" role="status">Loading projects...</p>}
+        {loading && <ProjectSkeletonGrid count={6} />}
         {error && <p className="mt-8 text-red-700" role="alert">{error}</p>}
         {!loading && !error && featured.length === 0 && (
           <p className="mt-8 text-steel">Featured projects will appear here once they are added in the admin panel.</p>
         )}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => <ProjectCard key={p.id} project={p} onOpen={setActive} />)}
-        </div>
+        {!loading && (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => <ProjectCard key={p.id} project={p} onOpen={setActive} />)}
+          </div>
+        )}
       </section>
 
       {/* Testimonials */}

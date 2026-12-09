@@ -5,6 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const pool = require('./config/db');
+const { ensureSeedAssets, ensureDatabaseReady } = require('./config/initDb');
 
 const authRoutes = require('./routes/auth');
 const projectRoutes = require('./routes/projects');
@@ -16,6 +17,7 @@ if (!process.env.JWT_SECRET) {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 const origins = (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean);
@@ -59,4 +61,13 @@ app.use((err, req, res, next) => {
   res.status(status).json({ message });
 });
 
-app.listen(PORT, () => console.log(`API listening on port ${PORT}`));
+async function start() {
+  ensureSeedAssets();
+  await ensureDatabaseReady();
+  app.listen(PORT, () => console.log(`API listening on port ${PORT}`));
+}
+
+start().catch((err) => {
+  console.error('Failed to start API server:', err);
+  process.exit(1);
+});

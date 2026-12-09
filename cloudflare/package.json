@@ -1,0 +1,9 @@
+{
+  "name": "byson-cloudflare",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd ../frontend && npm install && VITE_API_URL=/api npm run build",
+    "deploy": "npx --yes wrangler deploy"
+  }
+}
